@@ -1,0 +1,905 @@
+{
+  "version": "7.3",
+  "data_api_version": "4.0",
+  "routing_model": {
+    "WELCOME": [
+      "PRODUCT"
+    ],
+    "PRODUCT": [
+      "CUSTOMER_INFO"
+    ],
+    "CUSTOMER_INFO": [
+      "SALES"
+    ],
+    "SALES": [
+      "PRODUCT_EVALUATION"
+    ],
+    "PRODUCT_EVALUATION": [
+      "STAFF_EVALUATION"
+    ],
+    "STAFF_EVALUATION": [
+      "COMMENTS"
+    ],
+    "COMMENTS": []
+  },
+  "screens": [
+    {
+      "id": "WELCOME",
+      "title": "رضا العملاء — ZAILCO",
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "TextHeading",
+            "text": "استبيان قياس رضا العملاء"
+          },
+          {
+            "type": "TextBody",
+            "text": "شركة الزيلعي للصناعات الزراعية المتنوعة المحدودة (ZAILCO)"
+          },
+          {
+            "type": "TextBody",
+            "text": "اختر المنتج ثم أكمل التقييم. المقياس: 5 ممتاز، 1 ضعيف."
+          },
+          {
+            "type": "Footer",
+            "label": "بدء الاستبيان",
+            "on-click-action": {
+              "name": "navigate",
+              "next": {
+                "type": "screen",
+                "name": "PRODUCT"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "PRODUCT",
+      "title": "اختيار المنتج",
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "Form",
+            "name": "product_form",
+            "children": [
+              {
+                "type": "RadioButtonsGroup",
+                "name": "product",
+                "label": "المنتج",
+                "required": true,
+                "data-source": [
+                  {
+                    "id": "frozen",
+                    "title": "الدجاج المجمد"
+                  },
+                  {
+                    "id": "chilled",
+                    "title": "الدجاج المبرد"
+                  },
+                  {
+                    "id": "broiler",
+                    "title": "الدجاج اللاحم"
+                  },
+                  {
+                    "id": "eggs",
+                    "title": "البيض"
+                  }
+                ]
+              },
+              {
+                "type": "Footer",
+                "label": "التالي",
+                "on-click-action": {
+                  "name": "navigate",
+                  "next": {
+                    "type": "screen",
+                    "name": "CUSTOMER_INFO"
+                  },
+                  "payload": {
+                    "product": "${form.product}"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "CUSTOMER_INFO",
+      "title": "بيانات العميل",
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "Form",
+            "name": "customer_form",
+            "children": [
+              {
+                "type": "TextInput",
+                "name": "customer_name",
+                "label": "اسم العميل / الجهة",
+                "required": true
+              },
+              {
+                "type": "TextInput",
+                "name": "activity",
+                "label": "نشاط العميل",
+                "required": false
+              },
+              {
+                "type": "TextInput",
+                "name": "phone",
+                "label": "رقم الهاتف",
+                "input-type": "phone",
+                "required": false
+              },
+              {
+                "type": "DatePicker",
+                "name": "survey_date",
+                "label": "التاريخ",
+                "required": true
+              },
+              {
+                "type": "Footer",
+                "label": "التالي",
+                "on-click-action": {
+                  "name": "navigate",
+                  "next": {
+                    "type": "screen",
+                    "name": "SALES"
+                  },
+                  "payload": {
+                    "customer_name": "${form.customer_name}",
+                    "activity": "${form.activity}",
+                    "phone": "${form.phone}",
+                    "survey_date": "${form.survey_date}"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "SALES",
+      "title": "تقييم الطاقم البيعي",
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "TextBody",
+            "text": "اختر تقييماً واحداً لكل عنصر."
+          },
+          {
+            "type": "Form",
+            "name": "sales_form",
+            "children": [
+              {
+                "type": "RadioButtonsGroup",
+                "name": "sales_appearance",
+                "label": "المظهر",
+                "required": true,
+                "data-source": [
+                  {
+                    "id": "5",
+                    "title": "ممتاز (5)"
+                  },
+                  {
+                    "id": "4",
+                    "title": "جيد جداً (4)"
+                  },
+                  {
+                    "id": "3",
+                    "title": "جيد (3)"
+                  },
+                  {
+                    "id": "2",
+                    "title": "مقبول (2)"
+                  },
+                  {
+                    "id": "1",
+                    "title": "ضعيف (1)"
+                  }
+                ]
+              },
+              {
+                "type": "RadioButtonsGroup",
+                "name": "sales_dealing",
+                "label": "التعامل",
+                "required": true,
+                "data-source": [
+                  {
+                    "id": "5",
+                    "title": "ممتاز (5)"
+                  },
+                  {
+                    "id": "4",
+                    "title": "جيد جداً (4)"
+                  },
+                  {
+                    "id": "3",
+                    "title": "جيد (3)"
+                  },
+                  {
+                    "id": "2",
+                    "title": "مقبول (2)"
+                  },
+                  {
+                    "id": "1",
+                    "title": "ضعيف (1)"
+                  }
+                ]
+              },
+              {
+                "type": "RadioButtonsGroup",
+                "name": "sales_response",
+                "label": "الاستجابة",
+                "required": true,
+                "data-source": [
+                  {
+                    "id": "5",
+                    "title": "ممتاز (5)"
+                  },
+                  {
+                    "id": "4",
+                    "title": "جيد جداً (4)"
+                  },
+                  {
+                    "id": "3",
+                    "title": "جيد (3)"
+                  },
+                  {
+                    "id": "2",
+                    "title": "مقبول (2)"
+                  },
+                  {
+                    "id": "1",
+                    "title": "ضعيف (1)"
+                  }
+                ]
+              },
+              {
+                "type": "RadioButtonsGroup",
+                "name": "sales_knowledge",
+                "label": "المعرفة بالمنتج والمواصفات",
+                "required": true,
+                "data-source": [
+                  {
+                    "id": "5",
+                    "title": "ممتاز (5)"
+                  },
+                  {
+                    "id": "4",
+                    "title": "جيد جداً (4)"
+                  },
+                  {
+                    "id": "3",
+                    "title": "جيد (3)"
+                  },
+                  {
+                    "id": "2",
+                    "title": "مقبول (2)"
+                  },
+                  {
+                    "id": "1",
+                    "title": "ضعيف (1)"
+                  }
+                ]
+              },
+              {
+                "type": "RadioButtonsGroup",
+                "name": "sales_negotiation",
+                "label": "المرونة التفاوضية والوضوح",
+                "required": true,
+                "data-source": [
+                  {
+                    "id": "5",
+                    "title": "ممتاز (5)"
+                  },
+                  {
+                    "id": "4",
+                    "title": "جيد جداً (4)"
+                  },
+                  {
+                    "id": "3",
+                    "title": "جيد (3)"
+                  },
+                  {
+                    "id": "2",
+                    "title": "مقبول (2)"
+                  },
+                  {
+                    "id": "1",
+                    "title": "ضعيف (1)"
+                  }
+                ]
+              },
+              {
+                "type": "Footer",
+                "label": "التالي",
+                "on-click-action": {
+                  "name": "navigate",
+                  "next": {
+                    "type": "screen",
+                    "name": "PRODUCT_EVALUATION"
+                  },
+                  "payload": {
+                    "sales_appearance": "${form.sales_appearance}",
+                    "sales_dealing": "${form.sales_dealing}",
+                    "sales_response": "${form.sales_response}",
+                    "sales_knowledge": "${form.sales_knowledge}",
+                    "sales_negotiation": "${form.sales_negotiation}"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "PRODUCT_EVALUATION",
+      "title": "تقييم المنتج",
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "TextBody",
+            "text": "اختر تقييماً واحداً لكل عنصر."
+          },
+          {
+            "type": "Form",
+            "name": "product_evaluation_form",
+            "children": [
+              {
+                "type": "RadioButtonsGroup",
+                "name": "product_price",
+                "label": "السعر",
+                "required": true,
+                "data-source": [
+                  {
+                    "id": "5",
+                    "title": "ممتاز (5)"
+                  },
+                  {
+                    "id": "4",
+                    "title": "جيد جداً (4)"
+                  },
+                  {
+                    "id": "3",
+                    "title": "جيد (3)"
+                  },
+                  {
+                    "id": "2",
+                    "title": "مقبول (2)"
+                  },
+                  {
+                    "id": "1",
+                    "title": "ضعيف (1)"
+                  }
+                ]
+              },
+              {
+                "type": "RadioButtonsGroup",
+                "name": "product_shape",
+                "label": "شكل المنتج",
+                "required": true,
+                "data-source": [
+                  {
+                    "id": "5",
+                    "title": "ممتاز (5)"
+                  },
+                  {
+                    "id": "4",
+                    "title": "جيد جداً (4)"
+                  },
+                  {
+                    "id": "3",
+                    "title": "جيد (3)"
+                  },
+                  {
+                    "id": "2",
+                    "title": "مقبول (2)"
+                  },
+                  {
+                    "id": "1",
+                    "title": "ضعيف (1)"
+                  }
+                ]
+              },
+              {
+                "type": "RadioButtonsGroup",
+                "name": "product_quality",
+                "label": "الجودة",
+                "required": true,
+                "data-source": [
+                  {
+                    "id": "5",
+                    "title": "ممتاز (5)"
+                  },
+                  {
+                    "id": "4",
+                    "title": "جيد جداً (4)"
+                  },
+                  {
+                    "id": "3",
+                    "title": "جيد (3)"
+                  },
+                  {
+                    "id": "2",
+                    "title": "مقبول (2)"
+                  },
+                  {
+                    "id": "1",
+                    "title": "ضعيف (1)"
+                  }
+                ]
+              },
+              {
+                "type": "RadioButtonsGroup",
+                "name": "product_demand",
+                "label": "الطلب على المنتج",
+                "required": true,
+                "data-source": [
+                  {
+                    "id": "5",
+                    "title": "ممتاز (5)"
+                  },
+                  {
+                    "id": "4",
+                    "title": "جيد جداً (4)"
+                  },
+                  {
+                    "id": "3",
+                    "title": "جيد (3)"
+                  },
+                  {
+                    "id": "2",
+                    "title": "مقبول (2)"
+                  },
+                  {
+                    "id": "1",
+                    "title": "ضعيف (1)"
+                  }
+                ]
+              },
+              {
+                "type": "RadioButtonsGroup",
+                "name": "product_weight",
+                "label": "الوزن",
+                "required": true,
+                "data-source": [
+                  {
+                    "id": "5",
+                    "title": "ممتاز (5)"
+                  },
+                  {
+                    "id": "4",
+                    "title": "جيد جداً (4)"
+                  },
+                  {
+                    "id": "3",
+                    "title": "جيد (3)"
+                  },
+                  {
+                    "id": "2",
+                    "title": "مقبول (2)"
+                  },
+                  {
+                    "id": "1",
+                    "title": "ضعيف (1)"
+                  }
+                ]
+              },
+              {
+                "type": "RadioButtonsGroup",
+                "name": "product_packaging",
+                "label": "التغليف",
+                "required": true,
+                "data-source": [
+                  {
+                    "id": "5",
+                    "title": "ممتاز (5)"
+                  },
+                  {
+                    "id": "4",
+                    "title": "جيد جداً (4)"
+                  },
+                  {
+                    "id": "3",
+                    "title": "جيد (3)"
+                  },
+                  {
+                    "id": "2",
+                    "title": "مقبول (2)"
+                  },
+                  {
+                    "id": "1",
+                    "title": "ضعيف (1)"
+                  }
+                ]
+              },
+              {
+                "type": "RadioButtonsGroup",
+                "name": "product_consistency",
+                "label": "التجانس والمطابقة للمواصفة",
+                "required": true,
+                "data-source": [
+                  {
+                    "id": "5",
+                    "title": "ممتاز (5)"
+                  },
+                  {
+                    "id": "4",
+                    "title": "جيد جداً (4)"
+                  },
+                  {
+                    "id": "3",
+                    "title": "جيد (3)"
+                  },
+                  {
+                    "id": "2",
+                    "title": "مقبول (2)"
+                  },
+                  {
+                    "id": "1",
+                    "title": "ضعيف (1)"
+                  }
+                ]
+              },
+              {
+                "type": "RadioButtonsGroup",
+                "name": "product_shelf",
+                "label": "الصلاحية وسلامة الحفظ/التبريد/التجميد",
+                "required": true,
+                "data-source": [
+                  {
+                    "id": "5",
+                    "title": "ممتاز (5)"
+                  },
+                  {
+                    "id": "4",
+                    "title": "جيد جداً (4)"
+                  },
+                  {
+                    "id": "3",
+                    "title": "جيد (3)"
+                  },
+                  {
+                    "id": "2",
+                    "title": "مقبول (2)"
+                  },
+                  {
+                    "id": "1",
+                    "title": "ضعيف (1)"
+                  }
+                ]
+              },
+              {
+                "type": "RadioButtonsGroup",
+                "name": "product_availability",
+                "label": "توافر الفئات المطلوبة",
+                "required": true,
+                "data-source": [
+                  {
+                    "id": "5",
+                    "title": "ممتاز (5)"
+                  },
+                  {
+                    "id": "4",
+                    "title": "جيد جداً (4)"
+                  },
+                  {
+                    "id": "3",
+                    "title": "جيد (3)"
+                  },
+                  {
+                    "id": "2",
+                    "title": "مقبول (2)"
+                  },
+                  {
+                    "id": "1",
+                    "title": "ضعيف (1)"
+                  }
+                ]
+              },
+              {
+                "type": "Footer",
+                "label": "التالي",
+                "on-click-action": {
+                  "name": "navigate",
+                  "next": {
+                    "type": "screen",
+                    "name": "STAFF_EVALUATION"
+                  },
+                  "payload": {
+                    "product_price": "${form.product_price}",
+                    "product_shape": "${form.product_shape}",
+                    "product_quality": "${form.product_quality}",
+                    "product_demand": "${form.product_demand}",
+                    "product_weight": "${form.product_weight}",
+                    "product_packaging": "${form.product_packaging}",
+                    "product_consistency": "${form.product_consistency}",
+                    "product_shelf": "${form.product_shelf}",
+                    "product_availability": "${form.product_availability}"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "STAFF_EVALUATION",
+      "title": "تقييم الطاقم الوظيفي",
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "TextBody",
+            "text": "اختر تقييماً واحداً لكل عنصر."
+          },
+          {
+            "type": "Form",
+            "name": "staff_evaluation_form",
+            "children": [
+              {
+                "type": "RadioButtonsGroup",
+                "name": "staff_dealing",
+                "label": "التعامل",
+                "required": true,
+                "data-source": [
+                  {
+                    "id": "5",
+                    "title": "ممتاز (5)"
+                  },
+                  {
+                    "id": "4",
+                    "title": "جيد جداً (4)"
+                  },
+                  {
+                    "id": "3",
+                    "title": "جيد (3)"
+                  },
+                  {
+                    "id": "2",
+                    "title": "مقبول (2)"
+                  },
+                  {
+                    "id": "1",
+                    "title": "ضعيف (1)"
+                  }
+                ]
+              },
+              {
+                "type": "RadioButtonsGroup",
+                "name": "staff_contact",
+                "label": "سهولة التواصل",
+                "required": true,
+                "data-source": [
+                  {
+                    "id": "5",
+                    "title": "ممتاز (5)"
+                  },
+                  {
+                    "id": "4",
+                    "title": "جيد جداً (4)"
+                  },
+                  {
+                    "id": "3",
+                    "title": "جيد (3)"
+                  },
+                  {
+                    "id": "2",
+                    "title": "مقبول (2)"
+                  },
+                  {
+                    "id": "1",
+                    "title": "ضعيف (1)"
+                  }
+                ]
+              },
+              {
+                "type": "RadioButtonsGroup",
+                "name": "staff_after_sales",
+                "label": "خدمات ما بعد البيع",
+                "required": true,
+                "data-source": [
+                  {
+                    "id": "5",
+                    "title": "ممتاز (5)"
+                  },
+                  {
+                    "id": "4",
+                    "title": "جيد جداً (4)"
+                  },
+                  {
+                    "id": "3",
+                    "title": "جيد (3)"
+                  },
+                  {
+                    "id": "2",
+                    "title": "مقبول (2)"
+                  },
+                  {
+                    "id": "1",
+                    "title": "ضعيف (1)"
+                  }
+                ]
+              },
+              {
+                "type": "RadioButtonsGroup",
+                "name": "staff_commitment",
+                "label": "الالتزام",
+                "required": true,
+                "data-source": [
+                  {
+                    "id": "5",
+                    "title": "ممتاز (5)"
+                  },
+                  {
+                    "id": "4",
+                    "title": "جيد جداً (4)"
+                  },
+                  {
+                    "id": "3",
+                    "title": "جيد (3)"
+                  },
+                  {
+                    "id": "2",
+                    "title": "مقبول (2)"
+                  },
+                  {
+                    "id": "1",
+                    "title": "ضعيف (1)"
+                  }
+                ]
+              },
+              {
+                "type": "RadioButtonsGroup",
+                "name": "staff_delivery",
+                "label": "سرعة التوصيل",
+                "required": true,
+                "data-source": [
+                  {
+                    "id": "5",
+                    "title": "ممتاز (5)"
+                  },
+                  {
+                    "id": "4",
+                    "title": "جيد جداً (4)"
+                  },
+                  {
+                    "id": "3",
+                    "title": "جيد (3)"
+                  },
+                  {
+                    "id": "2",
+                    "title": "مقبول (2)"
+                  },
+                  {
+                    "id": "1",
+                    "title": "ضعيف (1)"
+                  }
+                ]
+              },
+              {
+                "type": "RadioButtonsGroup",
+                "name": "staff_documents",
+                "label": "دقة الفواتير والمستندات",
+                "required": true,
+                "data-source": [
+                  {
+                    "id": "5",
+                    "title": "ممتاز (5)"
+                  },
+                  {
+                    "id": "4",
+                    "title": "جيد جداً (4)"
+                  },
+                  {
+                    "id": "3",
+                    "title": "جيد (3)"
+                  },
+                  {
+                    "id": "2",
+                    "title": "مقبول (2)"
+                  },
+                  {
+                    "id": "1",
+                    "title": "ضعيف (1)"
+                  }
+                ]
+              },
+              {
+                "type": "RadioButtonsGroup",
+                "name": "staff_complaints",
+                "label": "معالجة الملاحظات والشكاوى",
+                "required": true,
+                "data-source": [
+                  {
+                    "id": "5",
+                    "title": "ممتاز (5)"
+                  },
+                  {
+                    "id": "4",
+                    "title": "جيد جداً (4)"
+                  },
+                  {
+                    "id": "3",
+                    "title": "جيد (3)"
+                  },
+                  {
+                    "id": "2",
+                    "title": "مقبول (2)"
+                  },
+                  {
+                    "id": "1",
+                    "title": "ضعيف (1)"
+                  }
+                ]
+              },
+              {
+                "type": "Footer",
+                "label": "التالي",
+                "on-click-action": {
+                  "name": "navigate",
+                  "next": {
+                    "type": "screen",
+                    "name": "COMMENTS"
+                  },
+                  "payload": {
+                    "staff_dealing": "${form.staff_dealing}",
+                    "staff_contact": "${form.staff_contact}",
+                    "staff_after_sales": "${form.staff_after_sales}",
+                    "staff_commitment": "${form.staff_commitment}",
+                    "staff_delivery": "${form.staff_delivery}",
+                    "staff_documents": "${form.staff_documents}",
+                    "staff_complaints": "${form.staff_complaints}"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "COMMENTS",
+      "title": "ملاحظات ومقترحات",
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "Form",
+            "name": "comments_form",
+            "children": [
+              {
+                "type": "TextArea",
+                "name": "notes",
+                "label": "ملاحظات أو مقترحات العميل",
+                "required": false
+              },
+              {
+                "type": "Footer",
+                "label": "إرسال الاستبيان",
+                "on-click-action": {
+                  "name": "complete",
+                  "payload": {
+                    "notes": "${form.notes}"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

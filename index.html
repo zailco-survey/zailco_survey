@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استبيان تقييم العملاء — شركة الزيلعي (ZAILCO)</title>
+  <style>
+    :root {
+      /* هوية شركة الزيلعي الخضراء المتكاملة (ZAILCO Green Identity) - جاهز للنشر عبر GitHub Pages */
+      --zailco-green-deep: #0f3b1e;
+      --zailco-green: #1b5e2e;
+      --zailco-green-mid: #287a3e;
+      --zailco-green-bright: #34964d;
+      --zailco-green-soft: #e6f4ea;
+      --zailco-green-tint: #f2fbf5;
+      --zailco-mint-border: #b7dfc3;
+      --zailco-lime-accent: #7ec850;
+      --zailco-gold-subtle: #d4a72c;
+      --wa-green: #128c7e;
+      --bg: #eef6f0;
+      --card: #ffffff;
+      --border: #b7dfc3;
+      --text: #102617;
+      --muted: #3f6149;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Tahoma, "Noto Kufi Arabic", Arial, sans-serif;
+      background: linear-gradient(180deg, #e7f3ea 0%, #f4faf6 100%);
+      color: var(--text);
+      margin: 0;
+      padding: 16px;
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 10px 26px rgba(15, 59, 30, 0.12);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .header {
+      background: linear-gradient(135deg, var(--zailco-green-deep) 0%, var(--zailco-green) 55%, var(--zailco-green-mid) 100%);
+      color: #fff;
+      padding: 24px 24px 22px;
+      text-align: center;
+      border-bottom: 4px solid var(--zailco-green-bright);
+    }
+    .logo-wrap {
+      width: 102px;
+      height: 102px;
+      margin: 0 auto 12px;
+      background: #ffffff;
+      border-radius: 50%;
+      padding: 6px;
+      border: 3px solid var(--zailco-green-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(10, 36, 18, 0.28);
+      overflow: hidden;
+    }
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+    .header h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      letter-spacing: 0.2px;
+      color: #ffffff;
+    }
+    .header p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #d8f5e0;
+      font-weight: bold;
+    }
+    .welcome-box {
+      background: linear-gradient(to left, var(--zailco-green-soft), var(--zailco-green-tint));
+      border-bottom: 1px solid var(--border);
+      padding: 15px 22px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #0b1f12;
+      text-align: justify;
+      border-right: 5px solid var(--zailco-green);
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #dff0e4;
+      border-bottom: 2px solid var(--border);
+    }
+    .tab-btn {
+      padding: 13px 8px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--zailco-green-deep);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover {
+      background: rgba(27, 94, 46, 0.08);
+    }
+    .tab-btn.active {
+      background: #ffffff;
+      border-bottom-color: var(--zailco-green);
+      color: var(--zailco-green);
+      box-shadow: inset 0 -2px 0 var(--zailco-green);
+    }
+    .content {
+      padding: 22px 24px;
+      background: #ffffff;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+      background: var(--zailco-green-tint);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: var(--zailco-green-deep);
+    }
+    .field input, .field select, textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--zailco-mint-border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .field input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--zailco-green);
+      box-shadow: 0 0 0 3px rgba(27, 94, 46, 0.15);
+    }
+    .axis-block {
+      margin-bottom: 22px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .axis-title {
+      background: linear-gradient(to left, var(--zailco-green-soft), var(--zailco-green-tint));
+      color: #092612;
+      padding: 12px 16px;
+      font-weight: 700;
+      font-size: 15.5px;
+      border-bottom: 1px solid var(--border);
+      border-right: 5px solid var(--zailco-green);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .axis-title span:last-child {
+      font-size: 12.5px;
+      color: var(--zailco-green);
+      background: #ffffff;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--zailco-mint-border);
+    }
+    .question-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 15px;
+      border-bottom: 1px solid #e7f3ea;
+    }
+    .question-row:last-child {
+      border-bottom: none;
+    }
+    .q-label {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #0b1f12;
+    }
+    .q-label strong {
+      color: var(--zailco-green);
+    }
+    .rating-group {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .rating-group input[type="radio"] {
+      display: none;
+    }
+    .rating-group label {
+      width: 44px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1.5px solid var(--zailco-mint-border);
+      background: #ffffff;
+      color: var(--zailco-green-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+    .rating-group label:hover {
+      border-color: var(--zailco-green);
+      background: var(--zailco-green-soft);
+    }
+    .rating-group input[type="radio"]:checked + label {
+      background: var(--zailco-green);
+      color: #fff;
+      border-color: var(--zailco-green-deep);
+      box-shadow: 0 2px 6px rgba(27, 94, 46, 0.28);
+    }
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: linear-gradient(135deg, var(--zailco-green-soft), var(--zailco-green-tint));
+      border: 1px solid var(--zailco-mint-border);
+      border-top: 3px solid var(--zailco-green);
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+      margin: 18px 0;
+    }
+    .stat-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: #092612;
+    }
+    .stat-lbl {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .btn {
+      padding: 14px 18px;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #fff;
+      transition: transform 0.15s, opacity 0.2s, box-shadow 0.2s;
+    }
+    .btn:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+    .btn-wa {
+      background: linear-gradient(135deg, var(--zailco-green), var(--wa-green));
+      box-shadow: 0 4px 12px rgba(27, 94, 46, 0.28);
+    }
+    .status-msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      display: none;
+      text-align: center;
+      font-weight: bold;
+    }
+    .status-ok {
+      display: block;
+      background: #dff5e6;
+      color: var(--zailco-green-deep);
+      border: 1px solid #7ec896;
+    }
+    .status-warn {
+      display: block;
+      background: #fef8e4;
+      color: #6b4e00;
+      border: 1px solid #e6c86e;
+    }
+
+    .footer-box {
+      background: linear-gradient(to left, var(--zailco-green-soft), #daf0e1);
+      border-top: 2px solid var(--zailco-green-bright);
+      padding: 16px 22px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--zailco-green-deep);
+      line-height: 1.7;
+    }
+    .footer-box span.sub-dept {
+      display: block;
+      margin-top: 2px;
+      color: var(--zailco-green);
+      font-size: 13.5px;
+    }
+    @media (max-width: 600px) {
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+      .question-row { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo-wrap">
+        <!-- ضع رابط الصورة أو اسم ملف الشعار (مثل زايلكو.jpg) في خاصية src -->
+        <img id="companyLogo" src="زايلكو.jpg" alt="شعار شركة الزيلعي ZAILCO" />
+      </div>
+      <h1>استبيان قياس رضا العملاء — شركة الزيلعي (ZAILCO)</h1>
+      <p>المقياس: (1) ضعيف — (2) مقبول — (3) جيد — (4) جيد جداً — (5) ممتاز</p>
+    </div>
+
+    <div class="welcome-box">
+      عزيزنا العميل، نسعى في شركة الزيلعي للصناعات الزراعية المتنوعة المحدودة إلى استقبال ملاحظاتكم وتقييمكم للمنتجات والخدمات التي نقدمها لنتمكن من تلبية احتياجاتكم ومتطلباتكم من المنتجات، لذا يرجى وبكل حيادية تقييم كل بند بكل موضوعية وشفافية، شاكرين ومقدرين حسن تعاملكم معنا.
+    </div>
+
+    <div class="tabs" id="productTabs">
+      <button type="button" class="tab-btn active" data-product="frozen">الدجاج المجمد</button>
+      <button type="button" class="tab-btn" data-product="chilled">الدجاج المبرد</button>
+      <button type="button" class="tab-btn" data-product="broiler">الدجاج الحي</button>
+      <button type="button" class="tab-btn" data-product="eggs">البيض</button>
+    </div>
+
+    <div class="content">
+      <div class="meta-grid">
+        <div class="field">
+          <label for="customer_name">اسم العميل / المنشأة *</label>
+          <input type="text" id="customer_name" placeholder="أدخل اسم العميل" required />
+        </div>
+        <div class="field">
+          <label for="activity">النشاط التجاري</label>
+          <input type="text" id="activity" placeholder="مثال: سوبرماركت / مطعم / موزع" />
+        </div>
+        <div class="field">
+          <label for="wa_from">رقم الجوال / الواتساب</label>
+          <input type="tel" id="wa_from" placeholder="مثال: 967770000000" />
+        </div>
+        <div class="field">
+          <label for="survey_date">تاريخ التقييم</label>
+          <input type="date" id="survey_date" />
+        </div>
+      </div>
+
+      <div id="axesContainer"></div>
+
+      <div class="field" style="margin-top: 14px;">
+        <label for="notes">ملاحظات ومقترحات التطوير</label>
+        <textarea id="notes" rows="3" placeholder="اكتب أي ملاحظات أو مقترحات هنا..."></textarea>
+      </div>
+
+      <div class="stats-bar">
+        <div>
+          <div class="stat-val" id="avgVal">3.00</div>
+          <div class="stat-lbl">المتوسط العام (من 5)</div>
+        </div>
+        <div>
+          <div class="stat-val" id="pctVal">50.0%</div>
+          <div class="stat-lbl">نسبة الرضا</div>
+        </div>
+        <div>
+          <div class="stat-val" id="levelVal">جيد</div>
+          <div class="stat-lbl">التقدير العام</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-wa" onclick="submitSurvey()">
+          حفظ في النظام وإرسال إلى واتساب
+        </button>
+      </div>
+
+      <div id="statusBox" class="status-msg"></div>
+    </div>
+    <div class="footer-box">
+      شكراً لكم،
+      <span class="sub-dept">إدارة الجودة في شركة الزيلعي</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // إعدادات الربط الخاصة بشركة الزيلعي (ZAILCO) - واتساب و Google Sheets
+    // =========================================================================
+    const RECEIVER_WHATSAPP = "967734080722";
+    const GOOGLE_SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxj4QP56jp1nq33xv4svleVrSnSIguhNg02FOh_2l76Itpj0WhZ0_NMh01nsvT-cnZLpA/exec";
+    // =========================================================================
+
+    const PRODUCT_LABELS = {
+      frozen: "الدجاج المجمد (Frozen Chicken)",
+      chilled: "الدجاج المبرد (Chilled Chicken)",
+      broiler: "الدجاج الحي (Live Broilers)",
+      eggs: "البيض (Table Eggs)"
+    };
+
+    const SALES_AXIS = {
+      title: "المحور الأول: الطاقم البيعي",
+      items: [
+        { key: "sales_appearance", label: "المظهر العام والانضباط" },
+        { key: "sales_dealing", label: "حسن التعامل واللباقة" },
+        { key: "sales_response", label: "سرعة الاستجابة للطلبات" },
+        { key: "sales_knowledge", label: "الإلمام بمواصفات المنتجات" },
+        { key: "sales_negotiation", label: "المرونة والتفاوض البيعي" }
+      ]
+    };
+
+    const STAFF_AXIS = {
+      title: "المحور الثالث: الطاقم الوظيفي والخدمات",
+      items: [
+        { key: "staff_dealing", label: "تعامل فريق العمل والإدارة" },
+        { key: "staff_contact", label: "سهولة التواصل والمتابعة" },
+        { key: "staff_after_sales", label: "خدمات ما بعد البيع" },
+        { key: "staff_commitment", label: "الالتزام بالمواعيد والاتفاقات" },
+        { key: "staff_delivery", label: "كفاءة النقل والتوصيل" },
+        { key: "staff_documents", label: "دقة الفواتير والمستندات" },
+        { key: "staff_complaints", label: "سرعة معالجة الشكاوى والملاحظات" }
+      ]
+    };
+
+    // بنود محور المنتج المخصصة لكل منتج من المنتجات الأربعة
+    const PRODUCT_AXES = {
+      frozen: {
+        title: "المحور الثاني: منتج الدجاج المجمد",
+        items: [
+          { key: "product_price", label: "ملاءمة السعر مقارنة بجودة الدجاج المجمد" },
+          { key: "product_shape", label: "الشكل والمظهر العام للدجاج المجمد" },
+          { key: "product_quality", label: "جودة اللحوم والسلامة الغذائية للمجمد" },
+          { key: "product_demand", label: "الإقبال وحركة الطلب على الدجاج المجمد" },
+          { key: "product_weight", label: "دقة الأوزان ومطابقتها للملصق" },
+          { key: "product_packaging", label: "جودة التغليف والتفريغ والختم المحكم" },
+          { key: "product_consistency", label: "تجانس وثبات أحجام وجودة الدجاج المجمد" },
+          { key: "product_shelf", label: "سلامة التجميد (-18°C) وحالة العرض في المجمدات" },
+          { key: "product_availability", label: "توفر الكميات والمقاسات بانتظام" }
+        ]
+      },
+      chilled: {
+        title: "المحور الثاني: منتج الدجاج المبرد",
+        items: [
+          { key: "product_price", label: "ملاءمة السعر مقارنة بطزاجة الدجاج المبرد" },
+          { key: "product_shape", label: "الشكل والمظهر العام ونظافة الذبيحة المبردة" },
+          { key: "product_quality", label: "الطزاجة والجودة والسلامة الغذائية للمبرد" },
+          { key: "product_demand", label: "الإقبال وحركة الطلب اليومية على المبرد" },
+          { key: "product_weight", label: "دقة الأوزان ومطابقتها للطلب" },
+          { key: "product_packaging", label: "جودة التغليف وحفظ السوائل دون تسريب" },
+          { key: "product_consistency", label: "تجانس الأوزان وجودة التنظيف والتجهيز" },
+          { key: "product_shelf", label: "العمر التخزيني وحفظ التبريد أثناء العرض" },
+          { key: "product_availability", label: "توفر الدجاج المبرد يومياً وفي المواعيد" }
+        ]
+      },
+      broiler: {
+        title: "المحور الثاني: منتج الدجاج الحي",
+        items: [
+          { key: "product_price", label: "ملاءمة سعر الكيلو للدجاج الحي مقارنة بالسوق" },
+          { key: "product_shape", label: "الحيوية والمظهر الصحي السليم للدجاج الحي" },
+          { key: "product_quality", label: "الصحة والنشاط والسلامة البيطرية للقطيع" },
+          { key: "product_demand", label: "الإقبال وسرعة تصريف الدجاج الحي لدى العميل" },
+          { key: "product_weight", label: "متوسط وزن الطائر ودقة وزن الدفعة" },
+          { key: "product_packaging", label: "سلامة الأقفاص وتنظيم التحميل والنقل الحي" },
+          { key: "product_consistency", label: "تجانس أوزان ومستوى صحة الطيور في الدفعة" },
+          { key: "product_shelf", label: "نسبة النفوق المنخفضة ومقاومة الإجهاد بعد التسليم" },
+          { key: "product_availability", label: "توفر الدفعات والأوزان المطلوبة باستمرار" }
+        ]
+      },
+      eggs: {
+        title: "المحور الثاني: منتج البيض",
+        items: [
+          { key: "product_price", label: "ملاءمة السعر مقارنة بجودة البيض" },
+          { key: "product_shape", label: "شكل البيضة ولون القشرة الطبيعي" },
+          { key: "product_quality", label: "جودة الصفار والبياض والطزاجة الداخلية للبيض" },
+          { key: "product_demand", label: "الإقبال وحركة الطلب على البيض في السوق" },
+          { key: "product_weight", label: "ملاءمة حجم ووزن البيض للطبق / الكرتون" },
+          { key: "product_packaging", label: "متانة الأطباق والكراتين وحماية البيض من الكسر" },
+          { key: "product_consistency", label: "تجانس أحجام البيض داخل الطبق والدفعة" },
+          { key: "product_shelf", label: "العمر التخزيني ونسبة الكسر أو التشقق عند الاستلام" },
+          { key: "product_availability", label: "توفر أطباق وكراتين البيض بانتظام" }
+        ]
+      }
+    };
+
+    function getAxesForProduct(productKey) {
+      const prodAxis = PRODUCT_AXES[productKey] || PRODUCT_AXES.frozen;
+      return [SALES_AXIS, prodAxis, STAFF_AXIS];
+    }
+
+    let currentProduct = "frozen";
+    let savedScores = {};
+
+    // تهيئة القيم الافتراضية (3) لجميع البنود مرة واحدة
+    [SALES_AXIS, STAFF_AXIS, ...Object.values(PRODUCT_AXES)].forEach(axis => {
+      axis.items.forEach(item => {
+        if (savedScores[item.key] === undefined) {
+          savedScores[item.key] = 3;
+        }
+      });
+    });
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramProduct = urlParams.get("product");
+    if (PRODUCT_LABELS[paramProduct]) {
+      currentProduct = paramProduct;
+    }
+
+    document.getElementById("survey_date").valueAsDate = new Date();
+
+    function syncTabs() {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.product === currentProduct);
+      });
+    }
+
+    function renderForm() {
+      const container = document.getElementById("axesContainer");
+      container.innerHTML = "";
+      let counter = 1;
+      const activeAxes = getAxesForProduct(currentProduct);
+
+      activeAxes.forEach(axis => {
+        const block = document.createElement("div");
+        block.className = "axis-block";
+
+        const titleDiv = document.createElement("div");
+        titleDiv.className = "axis-title";
+        titleDiv.innerHTML = `<span>${axis.title}</span><span>(${axis.items.length} بنود)</span>`;
+        block.appendChild(titleDiv);
+
+        axis.items.forEach(item => {
+          const row = document.createElement("div");
+          row.className = "question-row";
+
+          const currentVal = savedScores[item.key] !== undefined ? savedScores[item.key] : 3;
+          let radiosHtml = "";
+          for (let score = 1; score <= 5; score++) {
+            const checked = score === currentVal ? "checked" : "";
+            const id = `${item.key}_${score}`;
+            radiosHtml += `
+              <input type="radio" id="${id}" name="${item.key}" value="${score}" ${checked} onchange="onScoreChange('${item.key}', ${score})" />
+              <label for="${id}">${score}</label>
+            `;
+          }
+
+          row.innerHTML = `
+            <div class="q-label"><strong>${counter++}.</strong> ${item.label}</div>
+            <div class="rating-group">${radiosHtml}</div>
+          `;
+          block.appendChild(row);
+        });
+
+        container.appendChild(block);
+      });
+    }
+
+    function onScoreChange(key, score) {
+      savedScores[key] = Number(score);
+      calculateStats();
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentProduct = btn.dataset.product;
+        syncTabs();
+        renderForm();
+        calculateStats();
+        const url = new URL(window.location);
+        url.searchParams.set("product", currentProduct);
+        window.history.replaceState({}, "", url);
+      });
+    });
+
+    function collectData() {
+      const activeAxes = getAxesForProduct(currentProduct);
+      const activeItems = activeAxes.flatMap(a => a.items);
+      const scores = {};
+      let sum = 0;
+
+      activeItems.forEach(item => {
+        const selected = document.querySelector(`input[name="${item.key}"]:checked`);
+        const val = selected ? Number(selected.value) : (savedScores[item.key] || 3);
+        savedScores[item.key] = val;
+        scores[item.key] = val;
+        sum += val;
+      });
+
+      const avg = sum / activeItems.length;
+      const pct = ((avg - 1) / 4) * 100;
+
+      return {
+        received_at: new Date().toISOString(),
+        wa_from: document.getElementById("wa_from").value.trim(),
+        product: currentProduct,
+        product_label: PRODUCT_LABELS[currentProduct],
+        customer_name: document.getElementById("customer_name").value.trim(),
+        activity: document.getElementById("activity").value.trim(),
+        source: "html_whatsapp_sheets",
+        survey_date: document.getElementById("survey_date").value,
+        ...scores,
+        avg_score: Number(avg.toFixed(2)),
+        satisfaction_pct: Number(pct.toFixed(1)),
+        notes: document.getElementById("notes").value.trim()
+      };
+    }
+
+    function getLevelText(avg) {
+      if (avg >= 4.5) return "ممتاز";
+      if (avg >= 3.5) return "جيد جداً";
+      if (avg >= 2.5) return "جيد";
+      if (avg >= 1.5) return "مقبول";
+      return "ضعيف";
+    }
+
+    function calculateStats() {
+      const data = collectData();
+      document.getElementById("avgVal").textContent = data.avg_score.toFixed(2);
+      document.getElementById("pctVal").textContent = `${data.satisfaction_pct.toFixed(1)}%`;
+      document.getElementById("levelVal").textContent = getLevelText(data.avg_score);
+    }
+
+    function formatReportText(data) {
+      const activeAxes = getAxesForProduct(currentProduct);
+      const lines = [
+        "*تقرير استبيان رضا العملاء — شركة الزيلعي (ZAILCO)*",
+        `• المنتج: ${data.product_label}`,
+        `• العميل: ${data.customer_name || "غير محدد"}`,
+        `• النشاط: ${data.activity || "غير محدد"}`,
+        `• الجوال: ${data.wa_from || "غير محدد"}`,
+        `• التاريخ: ${data.survey_date}`,
+        `• المتوسط العام: ${data.avg_score} / 5 (${getLevelText(data.avg_score)})`,
+        `• نسبة الرضا: ${data.satisfaction_pct}%`,
+        "----------------------------------------"
+      ];
+
+      let idx = 1;
+      activeAxes.forEach(axis => {
+        lines.push(`*${axis.title}*`);
+        axis.items.forEach(item => {
+          lines.push(`${idx++}. ${item.label}: ${data[item.key]}/5`);
+        });
+      });
+
+      if (data.notes) {
+        lines.push("----------------------------------------");
+        lines.push(`*ملاحظات العميل:* ${data.notes}`);
+      }
+
+      return lines.join("\\n");
+    }
+
+    async function saveToGoogleSheets(data) {
+      if (!GOOGLE_SHEETS_WEBAPP_URL) {
+        return { sent: false, reason: "missing_url" };
+      }
+      try {
+        await fetch(GOOGLE_SHEETS_WEBAPP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(data)
+        });
+        return { sent: true };
+      } catch (err) {
+        return { sent: false, reason: err.message };
+      }
+    }
+
+    async function submitSurvey() {
+      const statusBox = document.getElementById("statusBox");
+      const data = collectData();
+
+      if (!data.customer_name) {
+        statusBox.className = "status-msg status-warn";
+        statusBox.textContent = "يرجى إدخال اسم العميل أو المنشأة قبل الإرسال.";
+        document.getElementById("customer_name").focus();
+        return;
+      }
+
+      const sheetRes = await saveToGoogleSheets(data);
+      if (sheetRes.sent) {
+        statusBox.className = "status-msg status-ok";
+        statusBox.textContent = "تم حفظ التقييم تلقائياً في سجل Google Sheets، وجارٍ فتح واتساب...";
+      } else {
+        statusBox.className = "status-msg status-warn";
+        statusBox.textContent = "جارٍ فتح واتساب (تعذر الاتصال برابط Google Sheets Web App).";
+      }
+
+      const reportText = formatReportText(data);
+      const cleanPhone = (RECEIVER_WHATSAPP || "").replace(/[^\d]/g, "");
+      const encodedText = encodeURIComponent(reportText);
+      const waUrl = cleanPhone
+        ? `https://wa.me/${cleanPhone}?text=${encodedText}`
+        : `https://wa.me/?text=${encodedText}`;
+      const openedWin = window.open(waUrl, "_blank", "noopener,noreferrer");
+      if (!openedWin) {
+        window.location.href = waUrl;
+      }
+    }
+
+    syncTabs();
+    renderForm();
+    calculateStats();
+  </script>
+</body>
+</html>
